@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Contact from '../components/Contact'
+import PortfolioFooter from '../components/PortfolioFooter'
 import { portfolioData } from '../data/portfolioData'
 
 // Comprehensive official logo mapping for profile-like circular avatars
@@ -22,8 +23,15 @@ const TECH_LOGO_MAP = {
   // Languages & Core
   "Python": "/logos/python.svg",
   "FastAPI": "/logos/fastapi.svg",
+  "Asyncio": "/logos/python.svg",
+  "Pydantic V2": "/logos/python.svg",
+  "SSE": "/logos/fastapi.svg",
+  "Streamlit": "/logos/python.svg",
   "React": "/logos/react.svg",
+  "React 19": "/logos/react.svg",
   "Next.js": "/logos/nextjs.svg",
+  "TypeScript": "/logos/typescript.svg",
+  "Tailwind CSS": "/logos/tailwindcss.svg",
   "HTML5": "/logos/html5.svg",
   "CSS3": "/logos/css3.svg",
   
@@ -31,9 +39,12 @@ const TECH_LOGO_MAP = {
   "PostgreSQL": "/logos/postgresql.svg",
   "PostgreSQL + pgvector": "/logos/postgresql.svg",
   "pgvector": "/logos/postgresql.svg",
+  "SQLite": "/logos/sqlite.svg",
+  "SQLite (sql.js)": "/logos/sqlite.svg",
   "Redis": "/logos/redis.svg",
   "Celery": "/logos/celery.svg",
   "Pinecone": "/logos/pinecone.svg",
+  "Vector Embeddings": "/logos/pinecone.svg",
   
   // Cloud & Infrastructure
   "Docker": "/logos/docker.svg",
@@ -48,19 +59,29 @@ const TECH_LOGO_MAP = {
   "Claude": "/logos/claude.svg",
   "GPT-4o": "/logos/chatgpt.svg",
   "GPT": "/logos/chatgpt.svg",
+  "OpenAI SDK": "/logos/chatgpt.svg",
   "Gemini": "/logos/gemini.svg",
+  "Groq / Gemini": "/logos/gemini.svg",
+  "NVIDIA NIM": "/logos/nvidia.svg",
   "DeepSeek": "/logos/deepseek.svg",
   "Mistral AI": "/logos/mistral.svg",
   "Hugging Face": "/logos/huggingface.svg",
   "LLM APIs": "/logos/chatgpt.svg",
+  "LLMs": "/logos/chatgpt.svg",
   "RAG Systems": "/logos/rag.svg",
   "RAG": "/logos/rag.svg",
+  "Semantic Search": "/logos/rag.svg",
+  "OCR": "/logos/rag.svg",
+  "Voice UI": "/logos/voice-ui.svg",
   "LangChain": "/logos/langchain.svg",
   "LlamaIndex": "/logos/llamaindex.svg",
   
   // Automations & Scraping
   "n8n": "/logos/n8n.svg",
   "Gmail API": "/logos/gmail.svg",
+  "Google Meet API": "/logos/google-meet.svg",
+  "Google Sheets API": "/logos/google-sheets.svg",
+  "Google Drive API": "/logos/google-drive.svg",
   "Apollo API": "/logos/gmail.svg",
   "Selenium/Playwright": "/logos/python.svg",
   
@@ -103,6 +124,19 @@ function TechProfileBadge({ tech }) {
   )
 }
 
+function formatTenure(startYM, endYM = null) {
+  const [sy, sm] = startYM.split('-').map(Number)
+  const now = new Date()
+  const [ey, em] = endYM ? endYM.split('-').map(Number) : [now.getFullYear(), now.getMonth() + 1]
+  const totalMonths = Math.max(1, (ey - sy) * 12 + (em - sm) + 1)
+  const years = Math.floor(totalMonths / 12)
+  const months = totalMonths % 12
+  const parts = []
+  if (years > 0) parts.push(`${years} ${years === 1 ? 'yr' : 'yrs'}`)
+  if (months > 0) parts.push(`${months} ${months === 1 ? 'mo' : 'mos'}`)
+  return parts.join(' ')
+}
+
 export default function ExperiencePage() {
   const [filterType, setFilterType] = useState("all") // 'all' | 'fulltime' | 'internship' | 'projects'
   const { personal, experience, projects, education, certifications } = portfolioData
@@ -132,26 +166,9 @@ export default function ExperiencePage() {
 
           {/* Editorial Header */}
           <div className="pb-6 border-b border-black/[0.06] mb-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-              <div>
-                <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#111215] font-normal tracking-tight">
-                  Professional Experience
-                </h1>
-              </div>
-              <p className="text-xs sm:text-[13px] text-neutral-500 max-w-lg font-normal leading-relaxed">
-                Full-time leadership in the Founder's Office at COG Culture, machine learning traineeships, and academic AI research internships.
-              </p>
-            </div>
-          </div>
-
-          {/* Current Role Banner (No redundant resume download button) */}
-          <div className="mb-8 p-4 rounded-2xl bg-white border border-neutral-200/80 shadow-2xs flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <p className="text-xs text-neutral-700 font-medium">
-                <span className="font-bold text-[#111215]">Current Role:</span> AI Associate, Founder's Office at COG Culture Pvt. Ltd. &bull; Gurugram, India
-              </p>
-            </div>
+            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#111215] font-normal tracking-tight">
+              Professional Experience
+            </h1>
           </div>
 
           {/* Filter Pills */}
@@ -224,36 +241,105 @@ export default function ExperiencePage() {
                     >
                       {/* Job Header */}
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between pb-4 border-b border-neutral-100 gap-3">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] font-mono font-bold text-neutral-400 tracking-wider uppercase">
-                              FOUNDER'S OFFICE
-                            </span>
-                            {job.note && (
-                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-neutral-100 text-neutral-600">
-                                {job.note}
+                        <div className="flex items-start gap-3.5 sm:gap-4">
+                          {job.company.toLowerCase().includes('cog culture') && (
+                            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#FAF9F6] border border-neutral-200/90 p-2.5 flex items-center justify-center shrink-0 shadow-2xs">
+                              <img
+                                src="/logos/cogculture-logo.svg"
+                                alt="COG Culture logo"
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+                          )}
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2 mb-1">
+                              {job.current && (
+                                <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                                  Current Role
+                                </span>
+                              )}
+                              <span className="text-[10px] font-mono font-bold text-neutral-400 tracking-wider uppercase">
+                                FOUNDER'S OFFICE
                               </span>
-                            )}
+                            </div>
+                            <h3 className="font-editorial text-2xl sm:text-3xl text-[#111215] font-normal tracking-tight">
+                              {job.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm font-medium text-neutral-800 mt-0.5">
+                              {job.company} &bull; <span className="text-neutral-500 font-normal">{job.location}</span>
+                            </p>
                           </div>
-                          <h3 className="font-editorial text-2xl sm:text-3xl text-[#111215] font-normal tracking-tight">
-                            {job.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm font-medium text-neutral-800 mt-0.5">
-                            {job.company} &bull; <span className="text-neutral-500 font-normal">{job.location}</span>
-                          </p>
                         </div>
 
-                        <div className="flex flex-col sm:items-end gap-1 font-mono text-[11px] text-neutral-500 shrink-0">
+                        <div className="flex flex-col sm:items-end gap-1.5 font-mono text-[11px] text-neutral-500 shrink-0">
                           <span className="flex items-center gap-1.5 font-bold text-neutral-800">
                             <Calendar size={12} className="text-neutral-400" />
                             {job.period}
                           </span>
+                          {job.startDate && (
+                            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wide px-2.5 py-0.5 rounded-full bg-[#111215] text-white">
+                              {formatTenure(job.startDate)} total
+                            </span>
+                          )}
                           <span className="flex items-center gap-1.5 text-neutral-500">
                             <MapPin size={12} className="text-neutral-400" />
                             {job.location}
                           </span>
                         </div>
                       </div>
+
+                      {/* Career Progression Timeline (Internship → Full-Time) */}
+                      {job.stages && job.stages.length > 0 && (
+                        <div className="mt-4 p-3.5 sm:p-4 rounded-xl bg-[#FAF9F6] border border-neutral-200/70">
+                          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span className="text-[9.5px] font-bold tracking-[0.2em] uppercase text-neutral-500">
+                              Tenure &amp; Progression (Incl. Internship)
+                            </span>
+                            {job.startDate && (
+                              <span className="text-[10.5px] font-mono font-bold text-[#111215]">
+                                {job.period} &bull; {formatTenure(job.startDate)}
+                              </span>
+                            )}
+                          </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {job.stages.map((stage, sIdx) => (
+                              <div
+                                key={sIdx}
+                                className={`relative p-3 rounded-lg border flex items-start gap-2.5 ${
+                                  stage.current
+                                    ? 'bg-white border-emerald-200/80 shadow-2xs'
+                                    : 'bg-white/70 border-neutral-200/70'
+                                }`}
+                              >
+                                <span
+                                  className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
+                                    stage.current ? 'bg-emerald-500 ring-4 ring-emerald-500/15' : 'bg-neutral-400'
+                                  }`}
+                                />
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className="text-xs font-bold text-[#111215] tracking-tight">
+                                      {stage.role}
+                                    </span>
+                                    {stage.tag && (
+                                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                                        {stage.tag}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-[11px] font-mono text-neutral-500 mt-0.5">
+                                    {stage.period} &bull;{' '}
+                                    <span className="font-semibold text-neutral-700">
+                                      {formatTenure(stage.start, stage.end)}
+                                    </span>
+                                  </p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       {/* Bullets */}
                       <div className="py-4 space-y-2">
@@ -312,16 +398,27 @@ export default function ExperiencePage() {
                       className="bg-white rounded-2xl p-5 sm:p-6 border border-neutral-200/80 shadow-2xs hover:shadow-xs transition-all duration-200"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between pb-3.5 border-b border-neutral-100 gap-3">
-                        <div>
-                          <span className="text-[10px] font-mono font-bold text-neutral-400 tracking-wider uppercase block mb-1">
-                            {intern.type}
-                          </span>
-                          <h3 className="font-editorial text-xl sm:text-2xl text-[#111215] font-normal tracking-tight">
-                            {intern.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm font-medium text-neutral-800 mt-0.5">
-                            {intern.company}
-                          </p>
+                        <div className="flex items-start gap-3.5">
+                          {intern.company.toLowerCase().includes('northcap') && (
+                            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#FAF9F6] border border-neutral-200/90 p-1.5 flex items-center justify-center shrink-0 shadow-2xs">
+                              <img
+                                src="/logos/ncu-upload-logo.svg"
+                                alt="The NorthCap University logo"
+                                className="w-full h-full object-contain"
+                              />
+                            </div>
+                          )}
+                          <div>
+                            <span className="text-[10px] font-mono font-bold text-neutral-400 tracking-wider uppercase block mb-1">
+                              {intern.type}
+                            </span>
+                            <h3 className="font-editorial text-xl sm:text-2xl text-[#111215] font-normal tracking-tight">
+                              {intern.title}
+                            </h3>
+                            <p className="text-xs sm:text-sm font-medium text-neutral-800 mt-0.5">
+                              {intern.company}
+                            </p>
+                          </div>
                         </div>
 
                         <div className="flex flex-col sm:items-end gap-1 font-mono text-[11px] text-neutral-500 shrink-0">
@@ -471,16 +568,12 @@ export default function ExperiencePage() {
 
                   {education.map((edu, eIdx) => (
                     <div key={eIdx} className="space-y-3">
-                      {/* University Crest Logo */}
-                      <div className="w-12 h-12 rounded-xl bg-[#FAF9F6] border border-neutral-200/90 p-1.5 flex items-center justify-center shadow-2xs">
-                        <img 
-                          src="/logos/ncu-crest.png" 
-                          alt="The NorthCap University Crest" 
+                      {/* Official NorthCap University Logo */}
+                      <div className="w-14 h-14 rounded-xl bg-[#FAF9F6] border border-neutral-200/90 p-1.5 flex items-center justify-center shadow-2xs">
+                        <img
+                          src="/logos/ncu-upload-logo.svg"
+                          alt="The NorthCap University logo"
                           className="w-full h-full object-contain"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null
-                            e.currentTarget.src = "/logos/ncu-logo.svg"
-                          }}
                         />
                       </div>
                       <div>
@@ -513,16 +606,27 @@ export default function ExperiencePage() {
                 </div>
 
                 {certifications.map((cert, cIdx) => (
-                  <div key={cIdx}>
-                    <h4 className="font-bold text-sm text-[#111215]">
-                      {cert.name}
-                    </h4>
-                    <p className="text-xs text-neutral-700 mt-0.5">
-                      Issued by {cert.issuer}
-                    </p>
-                    <p className="text-[11px] font-mono text-neutral-400 mt-1">
-                      Credential Year: {cert.year}
-                    </p>
+                  <div key={cIdx} className="space-y-3">
+                    {cert.name.toLowerCase().includes('azure') && (
+                      <div className="w-14 h-14 rounded-xl bg-[#FAF9F6] border border-neutral-200/90 p-2.5 flex items-center justify-center shadow-2xs">
+                        <img
+                          src="/logos/azure.svg"
+                          alt="Microsoft Azure logo"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <h4 className="font-bold text-sm text-[#111215]">
+                        {cert.name}
+                      </h4>
+                      <p className="text-xs text-neutral-700 mt-0.5">
+                        Issued by {cert.issuer}
+                      </p>
+                      <p className="text-[11px] font-mono text-neutral-400 mt-1">
+                        Credential Year: {cert.year}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -556,8 +660,9 @@ export default function ExperiencePage() {
         </div>
       </main>
 
-      {/* Footer / Contact */}
+      {/* Contact & Footer */}
       <Contact />
+      <PortfolioFooter />
     </div>
   )
 }

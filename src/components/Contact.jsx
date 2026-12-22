@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { ArrowUp, Copy, Check, Send, Mail, Phone, ArrowUpRight, FileText, ChevronDown } from 'lucide-react'
+import { Copy, Check, Send, Mail, Phone, ArrowUpRight, FileText, ChevronDown } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
 
 const OPPORTUNITY_OPTIONS = [
@@ -62,12 +62,8 @@ export default function Contact() {
     setFormSent(true)
   }
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
   return (
-    <footer id="contact" data-nav-theme="light" className="pt-24 sm:pt-32 pb-12 bg-white text-[#111215] border-t border-black/[0.06]">
+    <section id="contact" data-nav-theme="light" className="pt-24 sm:pt-32 pb-16 bg-white text-[#111215] border-t border-black/[0.06]">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-14">
         
         {/* Availability Status in clean normal text (no pill, no green dot) */}
@@ -86,7 +82,7 @@ export default function Contact() {
         </div>
 
         {/* Content Split: Direct Contact & Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-16 border-b border-black/10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-16">
           
           {/* Left: Direct Touchpoints */}
           <div className="lg:col-span-5 space-y-8">
@@ -314,23 +310,7 @@ export default function Contact() {
 
         </div>
 
-        {/* Bottom Credits & Back to Top */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>© {new Date().getFullYear()} {personal.name}. All rights reserved.</p>
-
-          <div className="flex items-center gap-6">
-            <span className="font-mono text-[11px] uppercase tracking-wider">{personal.title}</span>
-            <button
-              onClick={scrollToTop}
-              className="flex items-center gap-1.5 text-neutral-500 hover:text-black transition-colors cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp size={14} />
-            </button>
-          </div>
-        </div>
-
       </div>
-    </footer>
+    </section>
   )
 }

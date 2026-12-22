@@ -46,7 +46,7 @@ export default function GlassFolderCardsDemo() {
           files={[
             { name: "AI Copywriting Platform", meta: "RAG · Multi-LLM", art: "ember", href: "/projects/architecture/copyagent" },
             { name: "Evaluation Console", meta: "Recall@K · Grounding", art: "dusk", href: "/projects/architecture/rag" },
-            { name: "Brand DNA Engine", meta: "175+ Templates", image: "/showcase/mockup-brand-dna.svg", href: "/projects/architecture/brand-dna" },
+            { name: "Brand DNA Engine", meta: "175+ Templates", image: "/showcase/creative-suite-ui.jpg", href: "/projects/architecture/brand-dna" },
           ]}
           onFileSelect={handleFileSelect}
           menu={[
@@ -63,7 +63,7 @@ export default function GlassFolderCardsDemo() {
           appearDelay={140}
           files={[
             { name: "AI Copywriting Platform", meta: "System Architecture", art: "dusk", href: "/projects/architecture/copyagent" },
-            { name: "Brand DNA Engine", meta: "Brand Context", image: "/showcase/mockup-brand-dna.svg", href: "/projects/architecture/brand-dna" },
+            { name: "Brand DNA Engine", meta: "Brand Context", image: "/showcase/creative-suite-ui.jpg", href: "/projects/architecture/brand-dna" },
             { name: "RAG Retrieval Engine", meta: "Ingestion & Query", art: "ember", href: "/projects/architecture/rag" },
             { name: "LLM Gateway", meta: "Routing & Reliability", href: "/projects/architecture/llm-gateway" },
           ]}
@@ -84,12 +84,13 @@ export default function GlassFolderCardsDemo() {
           labelPlacement="top-right"
           appearDelay={280}
           files={[
+            { name: "Kiwi Agentic AI", meta: "Multi-Model Chat & Voice", image: "/showcase/kiwi-home.png", href: "https://github.com/Tushar01yadav/Kiwi-Agentic-AI-" },
             { name: "Lead Generation Agent", meta: "Automation Platform", art: "verdant", href: "https://github.com/Tushar01yadav/Lead-Generation-Agent-Automation" },
             { name: "Telegram AI Bot", meta: "Feedback Loop & SD", art: "aurora", href: "https://github.com/Tushar01yadav/N8N-Project-Telegram-image-generation-bot-with-feedback-loop" },
-            { name: "YouTube Intelligence", meta: "Extension + API", art: "dusk", href: "#showcase" },
           ]}
           onFileSelect={handleFileSelect}
           menu={[
+            { label: "Kiwi Agentic AI (GitHub)", onSelect: () => window.open('https://github.com/Tushar01yadav/Kiwi-Agentic-AI-', '_blank', 'noopener,noreferrer') },
             { label: "Lead Gen Agent (GitHub)", onSelect: () => window.open('https://github.com/Tushar01yadav/Lead-Generation-Agent-Automation', '_blank', 'noopener,noreferrer') },
             { label: "Telegram AI Bot (GitHub)", onSelect: () => window.open('https://github.com/Tushar01yadav/N8N-Project-Telegram-image-generation-bot-with-feedback-loop', '_blank', 'noopener,noreferrer') },
             { label: "Technical Competencies", onSelect: () => navigate('/skills') },

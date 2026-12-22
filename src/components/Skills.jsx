@@ -733,7 +733,7 @@ export default function Skills() {
       title: "Backend, Agents & Cloud Infrastructure",
       subtitle: "Production Systems & Automation Pipelines",
       icon: Server,
-      technologies: ["Python", "FastAPI (Async)", "Docker", "Google Cloud (GCP)", "n8n Workflows", "Gmail API", "React"],
+      technologies: ["Python", "FastAPI (Async)", "Docker", "Google Cloud (GCP)", "n8n Workflows", "Gmail API", "Google Meet API", "Google Sheets API", "Google Drive API", "React"],
       skills: [
         {
           name: "High-Throughput Async Backends",

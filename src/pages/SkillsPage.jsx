@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Contact from '../components/Contact'
+import PortfolioFooter from '../components/PortfolioFooter'
 
 // 22 Technologies with Foundation Models placed at the VERY END
 export const categorizedSkills = [
@@ -183,12 +184,42 @@ export const categorizedSkills = [
       {
         id: "gmail",
         name: "Gmail API",
-        provider: "Automation",
+        provider: "Google API",
         logo: "/logos/gmail.svg",
         categoryTag: "Cloud & Workflows",
         level: "Production Tier",
         description: "Enterprise email automation pipeline. Configured OAuth2 authentication, automated thread monitoring, and personalized outbound communication flows.",
         competencies: ["OAuth2 Flow", "Thread Monitoring", "Automated Drafting", "Batch Delivery"]
+      },
+      {
+        id: "google-meet",
+        name: "Google Meet API",
+        provider: "Google API",
+        logo: "/logos/google-meet.svg",
+        categoryTag: "Cloud & Workflows",
+        level: "Production Tier",
+        description: "Automated meeting orchestration and scheduling integrations. Programmatically generated Meet spaces, synced calendar invites, and wired post-meeting workflows.",
+        competencies: ["Space Provisioning", "Calendar Sync", "OAuth2 Scopes", "Meeting Automation"]
+      },
+      {
+        id: "google-sheets",
+        name: "Google Sheets API",
+        provider: "Google API",
+        logo: "/logos/google-sheets.svg",
+        categoryTag: "Cloud & Workflows",
+        level: "Production Tier",
+        description: "Structured spreadsheet automation for ops and lead pipelines. Programmatically appended rows, synced live statuses, and built automated reporting feeds.",
+        competencies: ["Batch Read / Write", "Live Status Sync", "Lead Tracking", "Service Accounts"]
+      },
+      {
+        id: "google-drive",
+        name: "Google Drive API",
+        provider: "Google API",
+        logo: "/logos/google-drive.svg",
+        categoryTag: "Cloud & Workflows",
+        level: "Production Tier",
+        description: "Document ingestion and asset pipeline automation. Managed file uploads, shared folder permissions, and automated content retrieval for RAG and n8n workflows.",
+        competencies: ["File Ingestion", "Folder Permissions", "Webhook Watches", "RAG Document Sync"]
       },
       {
         id: "n8n",
@@ -690,8 +721,9 @@ export default function SkillsPage() {
         </div>
       </main>
 
-      {/* Footer / Contact */}
+      {/* Contact & Footer */}
       <Contact />
+      <PortfolioFooter />
     </div>
   )
 }

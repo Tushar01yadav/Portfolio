@@ -7,6 +7,7 @@ import Skills from '../components/Skills'
 import GlassFolderCardsDemo from '../components/ui/glass-folder-demo'
 import TiltedGridHeroDemo from '../components/ui/demo'
 import Contact from '../components/Contact'
+import PortfolioFooter from '../components/PortfolioFooter'
 
 export default function HomePage() {
   const [activeSection, setActiveSection] = useState("home")
@@ -78,9 +79,12 @@ export default function HomePage() {
             <TiltedGridHeroDemo />
           </section>
 
-          {/* 5. Contact & Footer */}
+          {/* 5. Contact Section */}
           <Contact fullName="" />
         </div>
+
+        {/* 6. Interactive String-Tie Envelope Footer */}
+        <PortfolioFooter />
       </main>
     </div>
   )

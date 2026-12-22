@@ -11,7 +11,7 @@ export const portfolioData = {
     phoneFormatted: "+91 88266 10864",
     linkedin: "https://linkedin.com/in/tushar-yadav-ai",
     github: "https://github.com/Tushar01yadav",
-    resumeUrl: "https://drive.google.com/file/d/1SGFrc3uwVbcmJ5BHIq43Mj3WABQY9MpQ/view?usp=drive_link",
+    resumeUrl: "/Tushar_Yadav_resume.pdf",
     summary: "Applied AI engineer building and shipping RAG, multi-model, and cloud systems from idea to production.",
     targetOpportunities: [
       "Applied AI Engineer",
@@ -51,7 +51,12 @@ export const portfolioData = {
       company: "COG Culture Pvt. Ltd.",
       title: "AI Associate, Founder's Office",
       period: "Sep 2025 – Present",
+      startDate: "2025-09",
       note: "AI Intern Sep – Dec 2025; AI Associate from Jan 2026",
+      stages: [
+        { role: "AI Intern", period: "Sep 2025 – Dec 2025", start: "2025-09", end: "2025-12" },
+        { role: "AI Associate, Founder's Office", period: "Jan 2026 – Present", start: "2026-01", end: null, tag: "Promoted", current: true }
+      ],
       type: "Full-Time (Promoted from Intern)",
       current: true,
       location: "Gurugram, India",
@@ -63,7 +68,33 @@ export const portfolioData = {
         "Security audit: fixed payment-flow flaws (idempotency bypass, IDOR) and restored real-time AI cost tracking that was logging $0.",
         "Run market research, competitor analysis and benchmarking to shape AI product scope and founder's office strategy."
       ],
-      technologies: ["Python", "FastAPI", "React", "PostgreSQL", "Redis", "Celery", "Pinecone", "Docker", "GCP"]
+      technologies: [
+        "RAG Systems",
+        "Pinecone",
+        "pgvector",
+        "Vector Embeddings",
+        "LangChain",
+        "LlamaIndex",
+        "Claude",
+        "GPT-4o",
+        "Gemini",
+        "Mistral AI",
+        "DeepSeek",
+        "Hugging Face",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "React",
+        "Docker",
+        "GCP",
+        "n8n",
+        "Gmail API",
+        "Google Meet API",
+        "Google Sheets API",
+        "Google Drive API"
+      ]
     },
     {
       company: "Intrainz Innovation Pvt. Ltd.",
@@ -129,7 +160,7 @@ export const portfolioData = {
       ]
     },
     {
-      name: "Agency Workflow Automation System",
+      name: "Agency Workflow Automation System (Creative Suite)",
       stack: ["Python", "FastAPI", "Celery", "PostgreSQL + pgvector", "n8n", "LLM APIs", "Docker"],
       architectureUrl: "/projects/architecture/brand-dna",
       repo: "https://github.com/Tushar01yadav/N8N-Project-Telegram-image-generation-bot-with-feedback-loop",
@@ -138,6 +169,16 @@ export const portfolioData = {
         "Agentic system covering the full agency feedback and approval lifecycle, from brief intake to final delivery.",
         "Async FastAPI + Celery backend; pgvector for agent state and semantic search.",
         "LLMs categorize client revision requests and route each task to the right sub-agent."
+      ]
+    },
+    {
+      name: "Kiwi Agentic AI",
+      stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "NVIDIA NIM", "SQLite (sql.js)", "OpenAI SDK", "Voice UI"],
+      repo: "https://github.com/Tushar01yadav/Kiwi-Agentic-AI-",
+      bullets: [
+        "Full-stack chat and voice AI workspace powered by 18 curated NVIDIA NIM models including Nemotron, Mistral Large 4, Kimi K3.1 Pro, and vision models.",
+        "Reasoning-effort controls, expandable trace inspection, text-to-speech playback, and dark/light theme support.",
+        "Document & file attachment parsing (PDF, DOCX, XLSX) and persistent conversation history backed by SQLite (sql.js)."
       ]
     },
     {

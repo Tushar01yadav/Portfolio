@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react"
 import { ContainerAnimated, ContainerStagger, GalleryGrid, GalleryGridCell } from "@/components/ui/cta-section-with-gallery"
 import { Button } from "@/components/ui/button"
 import { Link } from "react-router-dom"
-import { ArrowUpRight, X, Maximize2 } from "lucide-react"
+import { ArrowUpRight, X, Maximize2, ChevronLeft, ChevronRight } from "lucide-react"
 import { portfolioData } from "@/data/portfolioData"
 
 const PROJECTS = [
@@ -23,30 +23,55 @@ const PROJECTS = [
     repo: "https://github.com/Tushar01yadav/RAG-Based-PDF-Summarizer-QA-Chatbot"
   },
   { 
-    name: "YouTube Intelligence", 
-    detail: "Browser extension & API", 
-    image: "/showcase/mockup-youtube-intel.svg", 
-    badge: "System UI Schematic",
+    name: "Kiwi Agentic AI", 
+    detail: "Multi-model chat & voice workspace", 
+    image: "/showcase/kiwi-home.png",
+    gallery: [
+      { src: "/showcase/kiwi-home.png", caption: "Home workspace & voice entry" },
+      { src: "/showcase/kiwi-composer.png", caption: "Expanded composer · NVIDIA NIM model picker & effort control" },
+      { src: "/showcase/kiwi-chat.png", caption: "Live chat with reasoning trace, copy & TTS listen" },
+    ],
+    badge: "Live App UI",
     architecture: null,
-    repo: "https://github.com/Tushar01yadav"
+    repo: "https://github.com/Tushar01yadav/Kiwi-Agentic-AI-"
   },
   { 
-    name: "Brand DNA Engine", 
-    detail: "Brand-aware content generation", 
-    image: "/showcase/mockup-brand-dna.svg", 
-    badge: "System UI Schematic",
+    name: "Creative Suite & Brand DNA", 
+    detail: "Workflow automation & brand-aware generation", 
+    image: "/showcase/creative-suite-ui.jpg",
+    gallery: [
+      { src: "/showcase/creative-suite-ui.jpg", caption: "AI Creative Suite & Brand Workflow Automation (Concept UI)" },
+      { src: "/showcase/mockup-brand-dna.svg", caption: "Brand DNA Engine — System Architecture Schematic" },
+    ],
+    badge: "Concept UI Mockup",
     architecture: "/projects/architecture/brand-dna",
-    repo: "https://github.com/Tushar01yadav"
+    repo: "https://github.com/Tushar01yadav/N8N-Project-Telegram-image-generation-bot-with-feedback-loop"
   },
 ]
 
 export default function TiltedGridHeroDemo() {
   const [activeProject, setActiveProject] = useState<typeof PROJECTS[0] | null>(null)
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  const slides = activeProject?.gallery?.length
+    ? activeProject.gallery
+    : activeProject
+      ? [{ src: activeProject.image, caption: activeProject.detail }]
+      : []
+
+  const openProject = (project: typeof PROJECTS[0]) => {
+    setActiveSlide(0)
+    setActiveProject(project)
+  }
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setActiveProject(null)
+      } else if (e.key === "ArrowRight" && activeProject?.gallery?.length) {
+        setActiveSlide((prev) => (prev + 1) % activeProject.gallery!.length)
+      } else if (e.key === "ArrowLeft" && activeProject?.gallery?.length) {
+        setActiveSlide((prev) => (prev - 1 + activeProject.gallery!.length) % activeProject.gallery!.length)
       }
     }
     if (activeProject) {
@@ -75,7 +100,7 @@ export default function TiltedGridHeroDemo() {
           </ContainerAnimated>
           <ContainerAnimated className="my-4 text-base leading-relaxed text-neutral-400 md:my-6 md:text-lg">
             From multi-model copywriting and brand-aware generation to retrieval
-            evaluation and YouTube intelligence, explore the systems I build
+            evaluation and Kiwi Agentic AI, explore the systems I build
             from idea to production.
           </ContainerAnimated>
           <ContainerAnimated>
@@ -94,7 +119,7 @@ export default function TiltedGridHeroDemo() {
             <GalleryGridCell
               index={index}
               key={project.name}
-              onClick={() => setActiveProject(project)}
+              onClick={() => openProject(project)}
               className="cursor-pointer group/cell relative overflow-hidden transition-transform duration-200 hover:scale-[1.015]"
               title="Click to view full preview"
             >
@@ -137,16 +162,52 @@ export default function TiltedGridHeroDemo() {
               <X size={18} />
             </button>
             <img
-              src={activeProject.image}
-              alt={activeProject.name}
-              className="w-full h-auto block select-none"
+              src={slides[activeSlide]?.src ?? activeProject.image}
+              alt={slides[activeSlide]?.caption ? `${activeProject.name} — ${slides[activeSlide].caption}` : activeProject.name}
+              className="w-full h-auto block select-none bg-[#0D0E11]"
             />
+
+            {slides.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/20 backdrop-blur-sm transition-colors cursor-pointer z-20 shadow-md"
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSlide((prev) => (prev + 1) % slides.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/20 backdrop-blur-sm transition-colors cursor-pointer z-20 shadow-md"
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={18} />
+                </button>
+                <div className="absolute top-3 left-3 flex items-center gap-1.5 z-20">
+                  {slides.map((s, idx) => (
+                    <button
+                      key={s.src}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`View screenshot ${idx + 1}: ${s.caption}`}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === activeSlide ? "w-6 bg-white" : "w-1.5 bg-white/45 hover:bg-white/75"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
 
             {/* Bottom Interconnected Action Bar */}
             <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/70 to-transparent flex flex-wrap items-center justify-between gap-3 backdrop-blur-xs">
               <div>
                 <h4 className="text-sm sm:text-base font-semibold text-white tracking-tight">{activeProject.name}</h4>
-                <p className="text-xs text-neutral-300">{activeProject.detail}</p>
+                <p className="text-xs text-neutral-300">
+                  {slides.length > 1 ? `${slides[activeSlide]?.caption} (${activeSlide + 1}/${slides.length})` : activeProject.detail}
+                </p>
               </div>
               <div className="flex items-center gap-2">
                 {activeProject.architecture && (
