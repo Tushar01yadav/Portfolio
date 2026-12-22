@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+  <defs>
+    <linearGradient id="azure_a" x1="28.5" y1="21.5" x2="69" y2="74.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1988D9"/>
+      <stop offset="1" stop-color="#114A8B"/>
+    </linearGradient>
+    <linearGradient id="azure_b" x1="45.5" y1="56" x2="74" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0078D4"/>
+      <stop offset="1" stop-color="#114A8B"/>
+    </linearGradient>
+  </defs>
+  <path d="M26.2 16h24.1l20.4 64H46.6L26.2 16z" fill="url(#azure_a)"/>
+  <path d="M50.3 16h22.2l-26 64H24.3l26-64z" fill="#0078D4" opacity=".8"/>
+  <path d="M26.2 80l17.7-23.7 26.8 23.7H26.2z" fill="url(#azure_b)"/>
+</svg>

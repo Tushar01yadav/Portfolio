@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background and Card Gradients -->
+    <linearGradient id="ytCanvasBg" x1="0" y1="0" x2="900" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a0c13"/>
+      <stop offset="100%" stop-color="#121520"/>
+    </linearGradient>
+
+    <!-- Signature Red Gradient for Injected Panels (Sleeker than vidIQ) -->
+    <linearGradient id="redAccentGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <linearGradient id="panelHeaderGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#dc2626" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#181c2b" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="sideCardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161926"/>
+      <stop offset="100%" stop-color="#0f121c"/>
+    </linearGradient>
+
+    <!-- Glow & Shadow Filters -->
+    <filter id="redGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#ef4444" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="900" height="540" rx="14" fill="url(#ytCanvasBg)"/>
+  <rect x="0.5" y="0.5" width="899" height="539" rx="13.5" stroke="#23283b"/>
+
+  <!-- Top App Window Bar -->
+  <rect x="0" y="0" width="900" height="46" rx="14" fill="#10131d"/>
+  <rect x="0" y="45" width="900" height="1" fill="#202538"/>
+  <circle cx="24" cy="23" r="5" fill="#ef4444" fill-opacity="0.85"/>
+  <circle cx="40" cy="23" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+  <circle cx="56" cy="23" r="5" fill="#10b981" fill-opacity="0.85"/>
+
+  <text x="82" y="27" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="12" font-weight="500">
+    YouTube Intelligence <tspan fill="#475569">/ Chrome Injected Analytics &amp; Tag Engine</tspan>
+  </text>
+
+  <!-- Live Extension Badge -->
+  <rect x="670" y="11" width="206" height="24" rx="12" fill="#2a1215" stroke="#ef4444" stroke-opacity="0.6"/>
+  <circle cx="684" cy="23" r="3.5" fill="#ef4444"/>
+  <text x="696" y="27" fill="#fca5a5" font-family="monospace" font-size="10" font-weight="600">INJECTED EXTENSION v2.4</text>
+
+
+  <!-- ================= LEFT: YOUTUBE VIDEO & CHANNEL VIEW ================= -->
+  <rect x="20" y="64" width="470" height="456" rx="10" fill="#0d0f17" stroke="#1f2436"/>
+
+  <!-- Video Viewport -->
+  <rect x="34" y="78" width="442" height="236" rx="8" fill="#05070b" stroke="#181c28"/>
+  
+  <!-- Subtle Video Poster Mock -->
+  <rect x="34" y="78" width="442" height="236" rx="8" fill="#0c101d" fill-opacity="0.8"/>
+  <circle cx="255" cy="190" r="26" fill="url(#redAccentGrad)" filter="url(#redGlow)"/>
+  <polygon points="250,179 266,190 250,201" fill="#ffffff"/>
+
+  <!-- In-Video Timeline & Controls -->
+  <rect x="48" y="296" width="414" height="4" rx="2" fill="#23293a"/>
+  <rect x="48" y="296" width="220" height="4" rx="2" fill="#ef4444"/>
+  <circle cx="268" cy="298" r="4.5" fill="#ffffff"/>
+
+  <!-- Video Details Header -->
+  <text x="34" y="338" fill="#f8fafc" font-family="-apple-system, sans-serif" font-size="13.5" font-weight="600">
+    Production RAG &amp; LLM Systems: Scaling to 25M Tokens/Mo
+  </text>
+  <text x="34" y="358" fill="#64748b" font-family="-apple-system, sans-serif" font-size="11">
+    Cog Culture AI Engineering &#8226; 142K subscribers &#8226; 48.6K views &#8226; 2 days ago
+  </text>
+
+  <!-- Injected Video Quick-Stats Ribbon (Under Video) -->
+  <rect x="34" y="374" width="442" height="46" rx="6" fill="#141824" stroke="#242c40"/>
+  
+  <text x="48" y="394" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600">VELOCITY</text>
+  <text x="48" y="411" fill="#ef4444" font-family="monospace" font-size="13" font-weight="700">2,420 VPH</text>
+
+  <rect x="146" y="382" width="1" height="30" fill="#262e44"/>
+
+  <text x="162" y="394" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600">ENGAGEMENT</text>
+  <text x="162" y="411" fill="#10b981" font-family="monospace" font-size="13" font-weight="700">9.4% (High)</text>
+
+  <rect x="272" y="382" width="1" height="30" fill="#262e44"/>
+
+  <text x="288" y="394" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600">AUDIENCE RETENTION</text>
+  <text x="288" y="411" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="700">68.2% @ 12:40</text>
+
+  <!-- Injected Transcript Action Bar -->
+  <rect x="34" y="432" width="442" height="74" rx="6" fill="#10131d" stroke="#1c2130"/>
+  <text x="48" y="452" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">
+    &#9889; AI Semantic Transcript Parser (Complete Video Indexed)
+  </text>
+  <text x="48" y="470" fill="#64748b" font-family="-apple-system, sans-serif" font-size="10">
+    Extracted 28 key claims, 4 architecture diagrams &amp; code timestamps.
+  </text>
+  <rect x="48" y="480" width="108" height="20" rx="4" fill="#1d4ed8"/>
+  <text x="59" y="494" fill="#ffffff" font-family="monospace" font-size="9" font-weight="600">Push to Notion</text>
+
+  <rect x="166" y="480" width="124" height="20" rx="4" fill="#222738" stroke="#333b52"/>
+  <text x="176" y="494" fill="#94a3b8" font-family="monospace" font-size="9">Copy Vector Chunks</text>
+
+
+  <!-- ================= RIGHT: INJECTED VIDIQ-STYLE INTELLIGENCE SIDEBAR ================= -->
+  <!-- Main Sidebar Container with Red Gradient Top Border -->
+  <rect x="506" y="64" width="374" height="456" rx="10" fill="url(#sideCardBg)" stroke="#2d1c22" stroke-width="1.5"/>
+  <rect x="506" y="64" width="374" height="44" rx="10" fill="url(#panelHeaderGrad)"/>
+  <rect x="506" y="64" width="374" height="3" fill="url(#redAccentGrad)"/>
+
+  <!-- Extension Header Title -->
+  <text x="522" y="90" fill="#fca5a5" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">
+    YOUTUBE INTELLIGENCE DIV
+  </text>
+  <rect x="798" y="75" width="68" height="20" rx="10" fill="#dc2626"/>
+  <text x="809" y="89" fill="#ffffff" font-family="monospace" font-size="9.5" font-weight="700">96 / 100</text>
+
+  <!-- Section 1: Channel Analytics Scorecards -->
+  <rect x="520" y="118" width="346" height="52" rx="6" fill="#0d1017" stroke="#251a1e"/>
+  
+  <text x="532" y="137" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="600">CHANNEL SEO</text>
+  <text x="532" y="156" fill="#10b981" font-family="monospace" font-size="15" font-weight="700">96.4%</text>
+
+  <rect x="632" y="126" width="1" height="36" fill="#241c22"/>
+
+  <text x="646" y="137" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="600">SEARCH RANKINGS</text>
+  <text x="646" y="156" fill="#ef4444" font-family="monospace" font-size="15" font-weight="700">14 in Top 3</text>
+
+  <rect x="758" y="126" width="1" height="36" fill="#241c22"/>
+
+  <text x="772" y="137" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="9" font-weight="600">COMPETITION</text>
+  <text x="772" y="156" fill="#38bdf8" font-family="monospace" font-size="15" font-weight="700">Low</text>
+
+
+  <!-- Section 2: SVG Donut Chart (Traffic Sources Breakdown) -->
+  <rect x="520" y="178" width="346" height="128" rx="6" fill="#0d1017" stroke="#251a1e"/>
+  <text x="532" y="196" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">
+    Traffic &amp; Discovery Sources
+  </text>
+
+  <!-- Donut Chart Graphics -->
+  <g transform="translate(582, 250)">
+    <!-- Base full circle track -->
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#1f2434" stroke-width="12"/>
+    <!-- Segment 1: YouTube Search 48% (Red Gradient / #ef4444) -->
+    <!-- Circumference = 2 * PI * 36 ≈ 226.19. 48% = 108.57 -->
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#ef4444" stroke-width="12"
+            stroke-dasharray="108.5 226.2" stroke-dashoffset="0" transform="rotate(-90)"/>
+    <!-- Segment 2: Suggested 34% (#f59e0b). 34% = 76.9 -->
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#f59e0b" stroke-width="12"
+            stroke-dasharray="76.9 226.2" stroke-dashoffset="-108.5" transform="rotate(-90)"/>
+    <!-- Segment 3: External / Browse 18% (#38bdf8). 18% = 40.7 -->
+    <circle cx="0" cy="0" r="36" fill="none" stroke="#38bdf8" stroke-width="12"
+            stroke-dasharray="40.7 226.2" stroke-dashoffset="-185.4" transform="rotate(-90)"/>
+    
+    <!-- Center text -->
+    <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="12" font-weight="700">
+      48%
+    </text>
+  </g>
+
+  <!-- Donut Chart Legend -->
+  <circle cx="664" cy="226" r="4" fill="#ef4444"/>
+  <text x="676" y="230" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10">YouTube Search</text>
+  <text x="826" y="230" fill="#ef4444" font-family="monospace" font-size="10" font-weight="600">48%</text>
+
+  <circle cx="664" cy="248" r="4" fill="#f59e0b"/>
+  <text x="676" y="252" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10">Suggested Videos</text>
+  <text x="826" y="252" fill="#f59e0b" font-family="monospace" font-size="10" font-weight="600">34%</text>
+
+  <circle cx="664" cy="270" r="4" fill="#38bdf8"/>
+  <text x="676" y="274" fill="#e2e8f0" font-family="-apple-system, sans-serif" font-size="10">External &amp; Direct</text>
+  <text x="826" y="274" fill="#38bdf8" font-family="monospace" font-size="10" font-weight="600">18%</text>
+
+
+  <!-- Section 3: Injected Video Tags & Ranked Keywords (Like vidIQ but modern dark red) -->
+  <rect x="520" y="314" width="346" height="194" rx="6" fill="#0d1017" stroke="#251a1e"/>
+  
+  <div class="flex items-center justify-between">
+    <text x="532" y="334" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">
+      Ranked Video Tags &amp; Keywords
+    </text>
+    <text x="814" y="334" fill="#64748b" font-family="monospace" font-size="9.5">14 tags</text>
+  </div>
+
+  <!-- Tag Pills with Ranking Badges -->
+  <!-- Tag 1: Rank #1 -->
+  <g transform="translate(532, 348)">
+    <rect width="160" height="24" rx="12" fill="#181c28" stroke="#ef4444" stroke-opacity="0.5"/>
+    <circle cx="12" cy="12" r="8" fill="#10b981"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#1</text>
+    <text x="26" y="16" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="10" font-weight="500">RAG Architecture</text>
+  </g>
+
+  <!-- Tag 2: Rank #2 -->
+  <g transform="translate(700, 348)">
+    <rect width="156" height="24" rx="12" fill="#181c28" stroke="#293044"/>
+    <circle cx="12" cy="12" r="8" fill="#10b981"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#2</text>
+    <text x="26" y="16" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="10" font-weight="500">Applied AI Engineer</text>
+  </g>
+
+  <!-- Tag 3: Rank #3 -->
+  <g transform="translate(532, 380)">
+    <rect width="180" height="24" rx="12" fill="#181c28" stroke="#293044"/>
+    <circle cx="12" cy="12" r="8" fill="#3b82f6"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#3</text>
+    <text x="26" y="16" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="10">FastAPI Celery Pipeline</text>
+  </g>
+
+  <!-- Tag 4: Rank #4 -->
+  <g transform="translate(720, 380)">
+    <rect width="136" height="24" rx="12" fill="#181c28" stroke="#293044"/>
+    <circle cx="12" cy="12" r="8" fill="#3b82f6"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#4</text>
+    <text x="26" y="16" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="10">Pinecone Search</text>
+  </g>
+
+  <!-- Tag 5: Rank #7 -->
+  <g transform="translate(532, 412)">
+    <rect width="150" height="24" rx="12" fill="#181c28" stroke="#293044"/>
+    <circle cx="12" cy="12" r="8" fill="#64748b"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#7</text>
+    <text x="26" y="16" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10">Multi-LLM Triage</text>
+  </g>
+
+  <!-- Tag 6: Rank #11 -->
+  <g transform="translate(690, 412)">
+    <rect width="166" height="24" rx="12" fill="#181c28" stroke="#293044"/>
+    <circle cx="12" cy="12" r="8" fill="#64748b"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="8.5" font-weight="700">#11</text>
+    <text x="26" y="16" fill="#cbd5e1" font-family="-apple-system, sans-serif" font-size="10">Grounding Guardrails</text>
+  </g>
+
+  <!-- Bottom Tag Keyword Density Indicator -->
+  <rect x="532" y="450" width="322" height="38" rx="4" fill="#140f13" stroke="#2e191f"/>
+  <text x="544" y="466" fill="#fca5a5" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="600">
+    KEYWORD SEARCH VOLUME: HIGH (84K/mo)
+  </text>
+  <text x="544" y="480" fill="#94a3b8" font-family="monospace" font-size="9">
+    Tags mapped to Pinecone indexing pipeline &#8226; Auto-optimized
+  </text>
+
+</svg>

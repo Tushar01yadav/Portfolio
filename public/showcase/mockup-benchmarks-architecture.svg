@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 740" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="benchBg" x1="0" y1="0" x2="1400" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090C12"/>
+      <stop offset="100%" stop-color="#0E121B"/>
+    </linearGradient>
+
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141926"/>
+      <stop offset="100%" stop-color="#0D111A"/>
+    </linearGradient>
+
+    <linearGradient id="greenBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <linearGradient id="redBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#F87171"/>
+    </linearGradient>
+
+    <linearGradient id="purpleBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+
+    <linearGradient id="blueNode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <filter id="nodeGlow" x="-20%" y="-20%" width="140%" height="140%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#38BDF8" flood-opacity="0.15"/>
+    </filter>
+
+    <pattern id="benchGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="32" cy="32" r="1" fill="#334155" fill-opacity="0.25"/>
+    </pattern>
+  </defs>
+
+  <rect width="1400" height="740" rx="16" fill="url(#benchBg)"/>
+  <rect width="1400" height="740" fill="url(#benchGrid)"/>
+  <rect x="0.5" y="0.5" width="1399" height="739" rx="15.5" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- TOP HEADER -->
+  <g transform="translate(48, 40)">
+    <text x="0" y="0" fill="#38BDF8" font-family="monospace" font-size="12" font-weight="600" letter-spacing="1">
+      02 // EVIDENCE &amp; HARD BENCHMARKS
+    </text>
+    <text x="0" y="32" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="28" font-weight="700">
+      Production Optimization Deltas &amp; System Topology
+    </text>
+    <text x="0" y="56" fill="#94A3B8" font-family="'Plus Jakarta Sans', sans-serif" font-size="14">
+      Measurable latency cutoffs, query optimization, and vector retrieval pipelines deployed in live enterprise environments.
+    </text>
+  </g>
+
+  <!-- LEFT COLUMN: 3 BENCHMARK COMPARISONS -->
+  <g transform="translate(48, 130)">
+    <!-- BENCHMARK CARD 1: BATCH LATENCY -->
+    <rect width="580" height="175" rx="10" fill="url(#cardBg)" stroke="#1E293B"/>
+    <g transform="translate(24, 24)">
+      <text x="0" y="0" fill="#94A3B8" font-family="monospace" font-size="11" font-weight="600">BENCHMARK 01: ASYNC PIPELINE LATENCY</text>
+      <text x="0" y="24" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">
+        Batch Generation Throughput (50-Item Generation Job)
+      </text>
+
+      <!-- Legacy Bar -->
+      <text x="0" y="60" fill="#64748B" font-family="monospace" font-size="11">Legacy Sync:</text>
+      <rect x="110" y="48" width="370" height="16" rx="4" fill="#334155"/>
+      <text x="490" y="61" fill="#EF4444" font-family="monospace" font-size="12" font-weight="700">350s (Slow)</text>
+
+      <!-- Optimized Bar -->
+      <text x="0" y="94" fill="#34D399" font-family="monospace" font-size="11" font-weight="700">Async Celery:</text>
+      <rect x="110" y="82" width="74" height="16" rx="4" fill="url(#greenBar)"/>
+      <text x="195" y="95" fill="#34D399" font-family="monospace" font-size="12" font-weight="700">70s (5.0x Speedup)</text>
+
+      <!-- Note -->
+      <text x="0" y="130" fill="#64748B" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5">
+        Refactored blocking loop into Celery async worker pool with parallel LLM batch calls.
+      </text>
+    </g>
+
+    <!-- BENCHMARK CARD 2: N+1 QUERY ELIMINATION -->
+    <rect y="195" width="580" height="175" rx="10" fill="url(#cardBg)" stroke="#1E293B"/>
+    <g transform="translate(24, 219)">
+      <text x="0" y="0" fill="#94A3B8" font-family="monospace" font-size="11" font-weight="600">BENCHMARK 02: DATABASE QUERY EFFICIENCY</text>
+      <text x="0" y="24" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">
+        Campaign Context &amp; Template Retrieval
+      </text>
+
+      <!-- N+1 Bar -->
+      <text x="0" y="60" fill="#64748B" font-family="monospace" font-size="11">N+1 Queries:</text>
+      <rect x="110" y="48" width="370" height="16" rx="4" fill="#EF4444" fill-opacity="0.8"/>
+      <text x="490" y="61" fill="#EF4444" font-family="monospace" font-size="12" font-weight="700">81 Roundtrips</text>
+
+      <!-- Joined Bar -->
+      <text x="0" y="94" fill="#A78BFA" font-family="monospace" font-size="11" font-weight="700">Eager Joined:</text>
+      <rect x="110" y="82" width="10" height="16" rx="3" fill="url(#purpleBar)"/>
+      <text x="130" y="95" fill="#A78BFA" font-family="monospace" font-size="12" font-weight="700">1 Query (-98.8% DB load)</text>
+
+      <!-- Note -->
+      <text x="0" y="130" fill="#64748B" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5">
+        Eliminated iterative foreign-key lookups with joinedload eager fetching in SQLAlchemy.
+      </text>
+    </g>
+
+    <!-- BENCHMARK CARD 3: AUDIT & COST TELEMETRY -->
+    <rect y="390" width="580" height="160" rx="10" fill="url(#cardBg)" stroke="#1E293B"/>
+    <g transform="translate(24, 414)">
+      <text x="0" y="0" fill="#94A3B8" font-family="monospace" font-size="11" font-weight="600">SECURITY AUDIT &amp; OBSERVABILITY FIX</text>
+      <text x="0" y="24" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">
+        Real-Time Token Cost Tracking Restoration
+      </text>
+
+      <rect x="0" y="44" width="250" height="36" rx="6" fill="#1C1318" stroke="#EF4444" stroke-opacity="0.4"/>
+      <text x="14" y="66" fill="#F87171" font-family="monospace" font-size="12">Before: Logging $0.00 / mo</text>
+
+      <rect x="265" y="44" width="285" height="36" rx="6" fill="#111F1D" stroke="#10B981" stroke-opacity="0.4"/>
+      <text x="279" y="66" fill="#34D399" font-family="monospace" font-size="12">After: Real-Time Usage Tracked</text>
+
+      <text x="0" y="112" fill="#64748B" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5">
+        Patched token event interception, preventing financial leakage across enterprise accounts.
+      </text>
+    </g>
+  </g>
+
+  <!-- RIGHT COLUMN: SYSTEM TOPOLOGY DAG DIAGRAM -->
+  <g transform="translate(660, 130)">
+    <rect width="692" height="550" rx="12" fill="url(#cardBg)" stroke="#1E293B"/>
+
+    <!-- Header inside topology card -->
+    <g transform="translate(32, 28)">
+      <text x="0" y="0" fill="#38BDF8" font-family="monospace" font-size="11" font-weight="600">PRODUCTION SYSTEM TOPOLOGY</text>
+      <text x="0" y="22" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="18" font-weight="700">
+        Multi-Model Orchestrator &amp; 4-Tier RAG Pipeline
+      </text>
+    </g>
+
+    <!-- Visual Connecting Diagram Nodes -->
+    <!-- NODE 1: CLIENT REQUEST -->
+    <g transform="translate(40, 110)">
+      <rect width="180" height="70" rx="8" fill="url(#blueNode)" stroke="#334155"/>
+      <text x="16" y="24" fill="#94A3B8" font-family="monospace" font-size="9.5">INGRESS CLIENT</text>
+      <text x="16" y="44" fill="#F8FAFC" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">Brief / Params</text>
+      <text x="16" y="60" fill="#64748B" font-family="monospace" font-size="9">Channel · CTA · DNA</text>
+    </g>
+
+    <!-- ARROW 1 -->
+    <path d="M 220 145 L 260 145" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4 2"/>
+    <polygon points="260,145 253,141 253,149" fill="#38BDF8"/>
+
+    <!-- NODE 2: FASTAPI GATEWAY -->
+    <g transform="translate(265, 100)">
+      <rect width="200" height="90" rx="8" fill="#132038" stroke="#2563EB" stroke-width="1.5" filter="url(#nodeGlow)"/>
+      <rect x="14" y="12" width="70" height="18" rx="4" fill="#1E3A8A"/>
+      <text x="20" y="25" fill="#60A5FA" font-family="monospace" font-size="9">GATEWAY</text>
+      <text x="14" y="48" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700">FastAPI Async API</text>
+      <text x="14" y="66" fill="#93C5FD" font-family="monospace" font-size="10">JWT Auth · RBAC · Rate Limit</text>
+      <text x="14" y="80" fill="#64748B" font-family="monospace" font-size="9.5">p95 Latency: &lt; 2ms check</text>
+    </g>
+
+    <!-- ARROW TO REDIS (DOWN) -->
+    <path d="M 365 190 L 365 240" stroke="#A78BFA" stroke-width="2"/>
+    <polygon points="365,240 361,233 369,233" fill="#A78BFA"/>
+
+    <!-- NODE 3: REDIS CACHE -->
+    <g transform="translate(265, 245)">
+      <rect width="200" height="65" rx="8" fill="#1A182E" stroke="#8B5CF6"/>
+      <text x="14" y="22" fill="#C4B5FD" font-family="monospace" font-size="9.5">SEMANTIC CACHE</text>
+      <text x="14" y="42" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">Redis Vector Cache</text>
+      <text x="14" y="56" fill="#34D399" font-family="monospace" font-size="9.5">Sub-18ms hit (cuts 90% cost)</text>
+    </g>
+
+    <!-- ARROW TO PINECONE (RIGHT) -->
+    <path d="M 465 145 L 505 145" stroke="#38BDF8" stroke-width="2"/>
+    <polygon points="505,145 498,141 498,149" fill="#38BDF8"/>
+
+    <!-- NODE 4: PINECONE 4-TIER RAG -->
+    <g transform="translate(510, 100)">
+      <rect width="155" height="90" rx="8" fill="url(#blueNode)" stroke="#38BDF8"/>
+      <text x="12" y="22" fill="#38BDF8" font-family="monospace" font-size="9.5">VECTOR STORE</text>
+      <text x="12" y="44" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">Pinecone RAG</text>
+      <text x="12" y="62" fill="#94A3B8" font-family="monospace" font-size="9">Tier 1: Campaign 40%</text>
+      <text x="12" y="76" fill="#94A3B8" font-family="monospace" font-size="9">Tier 2: Brand Voice 30%</text>
+    </g>
+
+    <!-- ARROWS DOWN TO MULTI-MODEL ROUTER -->
+    <path d="M 585 190 L 585 360 L 470 360" stroke="#38BDF8" stroke-width="2"/>
+    <path d="M 365 310 L 365 340" stroke="#A78BFA" stroke-width="2"/>
+
+    <!-- NODE 5: MULTI-MODEL ROUTER -->
+    <g transform="translate(230, 345)">
+      <rect width="240" height="85" rx="8" fill="#1E2333" stroke="#10B981" stroke-width="1.5"/>
+      <text x="14" y="22" fill="#34D399" font-family="monospace" font-size="9.5">DYNAMIC ORCHESTRATION</text>
+      <text x="14" y="44" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700">Multi-LLM Router Engine</text>
+      <text x="14" y="62" fill="#94A3B8" font-family="monospace" font-size="9.5">Pydantic Schemas · Rate Limiter</text>
+      <text x="14" y="76" fill="#38BDF8" font-family="monospace" font-size="9.5">Automated Multi-Provider Fallbacks</text>
+    </g>
+
+    <!-- PROVIDER BRANCHES -->
+    <path d="M 350 430 L 140 480" stroke="#64748B" stroke-width="1.5"/>
+    <path d="M 350 430 L 350 480" stroke="#64748B" stroke-width="1.5"/>
+    <path d="M 350 430 L 560 480" stroke="#64748B" stroke-width="1.5"/>
+
+    <!-- PROVIDER 1: CLAUDE -->
+    <g transform="translate(60, 480)">
+      <rect width="150" height="50" rx="6" fill="#141926" stroke="#D97706"/>
+      <text x="12" y="22" fill="#FBBF24" font-family="monospace" font-size="10" font-weight="700">Claude 3.5 Sonnet</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="monospace" font-size="9">Locked for Long-form</text>
+    </g>
+
+    <!-- PROVIDER 2: GPT-4o -->
+    <g transform="translate(275, 480)">
+      <rect width="150" height="50" rx="6" fill="#141926" stroke="#10B981"/>
+      <text x="12" y="22" fill="#34D399" font-family="monospace" font-size="10" font-weight="700">OpenAI GPT-4o</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="monospace" font-size="9">Locked for JSON Tasks</text>
+    </g>
+
+    <!-- PROVIDER 3: GEMINI -->
+    <g transform="translate(485, 480)">
+      <rect width="150" height="50" rx="6" fill="#141926" stroke="#3B82F6"/>
+      <text x="12" y="22" fill="#60A5FA" font-family="monospace" font-size="10" font-weight="700">Gemini 1.5 Pro</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="monospace" font-size="9">Locked for 1M Context</text>
+    </g>
+  </g>
+</svg>

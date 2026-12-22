@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #111215;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-editorial {
+    font-family: 'Playfair Display', 'DM Serif Display', 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-serif-luxury {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+}
+
+.font-cormorant {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Guilloche Pattern Background */
+.bg-guilloche {
+  background-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Custom Ultra-thin Transparent Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(140, 140, 145, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 3.5px;
+  height: 3.5px;
+  background: transparent;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 145, 0.28);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 145, 0.55);
+}
+
+.hero-portrait {
+  filter: contrast(1.02) brightness(1.01);
+}
+
+/* Hero Entrance Animations */
+@keyframes heroFadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-70px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroFadeInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(80px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroBackdropFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Continuous Right-to-Left Infinite Marquee Tray */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-tray {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 32s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Keep the tray on one moving layer instead of promoting every filtered logo. */
+.animate-marquee-tray .logo-silhouette-shadow {
+  will-change: auto;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-tray { animation: none; }
+}
+
+.logo-silhouette-shadow {
+  /* Multi-stage drop shadow giving 3D physical elevation and depth */
+  filter: drop-shadow(0 3px 4px rgba(17, 18, 21, 0.08))
+          drop-shadow(0 8px 14px rgba(17, 18, 21, 0.12))
+          drop-shadow(0 16px 24px rgba(17, 18, 21, 0.07));
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: filter, transform;
+}
+
+.group:hover .logo-silhouette-shadow {
+  filter: drop-shadow(0 4px 6px rgba(17, 18, 21, 0.10))
+          drop-shadow(0 12px 20px rgba(17, 18, 21, 0.18))
+          drop-shadow(0 22px 30px rgba(17, 18, 21, 0.10));
+  transform: translateY(-3px) scale(1.08);
+}
+

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background styling -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+
+    <!-- Node Gradients & Shadows -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Surface -->
+  <rect width="880" height="540" rx="14" fill="url(#bgGrad)"/>
+  <rect x="0.5" y="0.5" width="879" height="539" rx="13.5" stroke="#e2e8f0"/>
+
+  <!-- Subtle Blueprint Dot Grid -->
+  <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.45"/>
+  </pattern>
+  <rect x="1" y="46" width="878" height="493" rx="0" fill="url(#dotGrid)"/>
+
+  <!-- Top Title Bar -->
+  <rect x="0" y="0" width="880" height="46" rx="14" fill="#ffffff"/>
+  <rect x="0" y="45" width="880" height="1" fill="#e2e8f0"/>
+  <circle cx="24" cy="23" r="5" fill="#ef4444" fill-opacity="0.85"/>
+  <circle cx="40" cy="23" r="5" fill="#f59e0b" fill-opacity="0.85"/>
+  <circle cx="56" cy="23" r="5" fill="#10b981" fill-opacity="0.85"/>
+
+  <text x="82" y="27" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">
+    Brand DNA Engine &#8594; Weighted RAG Context Architecture
+  </text>
+  <rect x="670" y="11" width="186" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+  <circle cx="684" cy="23" r="3.5" fill="#2563eb"/>
+  <text x="696" y="27" fill="#1d4ed8" font-family="monospace" font-size="10" font-weight="600">METHODOLOGY GRAPH</text>
+
+  <!-- ================= CONNECTING EDGES (GRAPH CONNECTIONS) ================= -->
+  <!-- A1 (User Params) -> C1 (Context Builder) -->
+  <path d="M 220 120 C 330 120, 380 230, 440 240" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  
+  <!-- A2 (Brand DNA Profile) -> C1 (Context Builder) -->
+  <path d="M 220 230 C 330 230, 360 250, 440 260" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- B1 (RAG Corpus) -> B2 (Weighted Retrieval) -->
+  <path d="M 120 410 L 120 425" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- B2 (Weighted Retrieval) -> C1 (Context Builder) -->
+  <path d="M 220 455 C 330 455, 360 300, 440 280" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- C1 (Context Builder) -> D1 (Multi-LLM Engine) -->
+  <path d="M 640 260 L 675 260" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- D1 (Multi-LLM Engine) -> D2 (Grounded Copy) -->
+  <path d="M 765 315 L 765 345" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+
+
+  <!-- ================= COLUMN 1: INPUT NODES ================= -->
+
+  <!-- Node A1: 4 Minimal User Parameters -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="68" width="196" height="106" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="24" y="68" width="196" height="26" rx="8" fill="#f8fafc"/>
+    <text x="34" y="85" fill="#475569" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">01 / USER PARAMETERS</text>
+    
+    <text x="34" y="108" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Minimal Prompt Input</text>
+    <text x="34" y="125" fill="#64748b" font-family="monospace" font-size="9.5">&#8226; Channel (IG, LinkedIn, Ad)</text>
+    <text x="34" y="140" fill="#64748b" font-family="monospace" font-size="9.5">&#8226; Immediate Subject / Focus</text>
+    <text x="34" y="155" fill="#64748b" font-family="monospace" font-size="9.5">&#8226; Primary CTA &amp; Constraints</text>
+  </g>
+
+  <!-- Node A2: Brand DNA Voice Profile -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="186" width="196" height="122" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="24" y="186" width="196" height="26" rx="8" fill="#eff6ff"/>
+    <text x="34" y="203" fill="#1d4ed8" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">02 / BRAND DNA PROFILE</text>
+
+    <text x="34" y="226" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Persona &amp; Voice Guardrails</text>
+    <text x="34" y="243" fill="#334155" font-family="-apple-system, sans-serif" font-size="9.5">&#8226; Mandatory First-Line Hook</text>
+    <text x="34" y="258" fill="#334155" font-family="-apple-system, sans-serif" font-size="9.5">&#8226; British English Mechanics</text>
+    <text x="34" y="273" fill="#334155" font-family="-apple-system, sans-serif" font-size="9.5">&#8226; Archetype: Culturally Sharp</text>
+    <text x="34" y="288" fill="#dc2626" font-family="monospace" font-size="9.5">&#8226; Banned Superlatives / Hype</text>
+  </g>
+
+  <!-- Node B1: Brand Collateral Corpus -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="324" width="196" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="24" y="324" width="196" height="24" rx="8" fill="#f8fafc"/>
+    <text x="34" y="340" fill="#475569" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">03 / BRAND COLLATERAL</text>
+
+    <text x="34" y="362" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11" font-weight="600">Multi-Asset Corpus</text>
+    <text x="34" y="378" fill="#64748b" font-family="-apple-system, sans-serif" font-size="9.5">&#8226; Pitch Decks &amp; Brand Guides</text>
+    <text x="34" y="393" fill="#64748b" font-family="-apple-system, sans-serif" font-size="9.5">&#8226; Past Approved Campaign Copy</text>
+  </g>
+
+  <!-- Node B2: 4-Tier Weighted RAG Retrieval -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="420" width="196" height="96" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <rect x="24" y="420" width="196" height="24" rx="8" fill="#eff6ff"/>
+    <text x="34" y="436" fill="#1d4ed8" font-family="-apple-system, sans-serif" font-size="9" font-weight="700" letter-spacing="0.5">04 / WEIGHTED RAG ENGINE</text>
+
+    <text x="34" y="457" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">Pinecone Vector Weights</text>
+    <text x="34" y="473" fill="#1e40af" font-family="monospace" font-size="9.5">&#8226; Campaign Context: 40%</text>
+    <text x="34" y="488" fill="#1e40af" font-family="monospace" font-size="9.5">&#8226; Voice &amp; Tone: 30%</text>
+    <text x="34" y="503" fill="#64748b" font-family="monospace" font-size="9.5">&#8226; Product: 20% | Brand: 10%</text>
+  </g>
+
+
+  <!-- ================= COLUMN 2: CONTEXT BUILDER (CENTRAL HUB) ================= -->
+  <g filter="url(#cardShadow)">
+    <rect x="440" y="160" width="200" height="210" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="440" y="160" width="200" height="32" rx="10" fill="#2563eb"/>
+    <text x="454" y="181" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.5">SYNTHESIS ENGINE</text>
+
+    <text x="454" y="210" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="12" font-weight="700">BrandVoiceContext</text>
+    <text x="454" y="225" fill="#2563eb" font-family="monospace" font-size="10.5">Builder.compile()</text>
+
+    <rect x="450" y="236" width="180" height="1" fill="#e2e8f0"/>
+
+    <text x="454" y="254" fill="#334155" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">1. Category Detection</text>
+    <text x="466" y="268" fill="#64748b" font-family="monospace" font-size="9">instagram / ads / web</text>
+
+    <text x="454" y="286" fill="#334155" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">2. DNA Compression</text>
+    <text x="466" y="300" fill="#64748b" font-family="monospace" font-size="9">Identity, tone, hook rules</text>
+
+    <text x="454" y="318" fill="#334155" font-family="-apple-system, sans-serif" font-size="10" font-weight="600">3. Chunk Fusion</text>
+    <text x="466" y="332" fill="#64748b" font-family="monospace" font-size="9">Inject 40/30/20/10 vectors</text>
+
+    <rect x="452" y="344" width="176" height="18" rx="4" fill="#f0fdf4" stroke="#86efac"/>
+    <text x="464" y="357" fill="#166534" font-family="monospace" font-size="9" font-weight="600">&#10003; Formatted Prompt Context</text>
+  </g>
+
+
+  <!-- ================= COLUMN 3: MULTI-LLM & OUTPUT ================= -->
+
+  <!-- Node D1: Multi-Model Gateway -->
+  <g filter="url(#cardShadow)">
+    <rect x="675" y="195" width="180" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="675" y="195" width="180" height="26" rx="8" fill="#f8fafc"/>
+    <text x="686" y="212" fill="#475569" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">MULTI-LLM ENGINE</text>
+
+    <text x="686" y="238" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600">Locked Per Brand</text>
+    
+    <rect x="686" y="248" width="158" height="18" rx="4" fill="#f1f5f9"/>
+    <text x="694" y="261" fill="#1e293b" font-family="monospace" font-size="9.5">GPT-4o (Primary)</text>
+
+    <rect x="686" y="270" width="158" height="18" rx="4" fill="#f1f5f9"/>
+    <text x="694" y="283" fill="#1e293b" font-family="monospace" font-size="9.5">Claude 3.5 Sonnet</text>
+
+    <rect x="686" y="292" width="158" height="18" rx="4" fill="#f1f5f9"/>
+    <text x="694" y="305" fill="#1e293b" font-family="monospace" font-size="9.5">Gemini 1.5 Pro</text>
+  </g>
+
+  <!-- Node D2: Final Output -->
+  <g filter="url(#cardShadow)">
+    <rect x="675" y="345" width="180" height="120" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <rect x="675" y="345" width="180" height="26" rx="8" fill="#f0fdf4"/>
+    <text x="686" y="362" fill="#166534" font-family="-apple-system, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.5">FINAL DELIVERABLE</text>
+
+    <text x="686" y="388" fill="#0f172a" font-family="-apple-system, sans-serif" font-size="11.5" font-weight="600">Grounded Copy</text>
+    <text x="686" y="406" fill="#15803d" font-family="-apple-system, sans-serif" font-size="9.5">&#10003; 100% On-Brand Voice</text>
+    <text x="686" y="422" fill="#15803d" font-family="-apple-system, sans-serif" font-size="9.5">&#10003; Mandatory Hook Included</text>
+    <text x="686" y="438" fill="#15803d" font-family="-apple-system, sans-serif" font-size="9.5">&#10003; Zero Hallucination</text>
+    <text x="686" y="454" fill="#64748b" font-family="monospace" font-size="9">&#8776; 25M tokens/mo scale</text>
+  </g>
+
+</svg>
